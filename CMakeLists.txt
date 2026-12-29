@@ -40,10 +40,13 @@ foreach(entry IN LISTS TOPICS)
     list(GET parts 1 name)
 
     add_executable(${name}_test ${dir}/tests/${name}_test.cpp)
-    add_executable(${name}_example ${dir}/examples/basic_usage.cpp)
+    target_include_directories(${name}_test PRIVATE common/include ${dir}/include)
 
-    foreach(target ${name}_test ${name}_example)
-        target_include_directories(${target} PRIVATE common/include ${dir}/include)
+    file(GLOB example_files "${dir}/examples/*.cpp")
+    foreach(ex_file ${example_files})
+        get_filename_component(ex_name ${ex_file} NAME_WE)
+        add_executable(${name}_${ex_name} ${ex_file})
+        target_include_directories(${name}_${ex_name} PRIVATE common/include ${dir}/include)
     endforeach()
 
     add_test(NAME ${name} COMMAND ${name}_test)
