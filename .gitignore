@@ -6,3 +6,5 @@ build*/
 .vscode/
 .cph/
 tempCodeRunnerFile.*
+input.txt
+output.txt
